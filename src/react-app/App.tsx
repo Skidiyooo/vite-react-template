@@ -138,18 +138,23 @@ function handleRemoveImage() {
 <label className="image-upload">
 
 <div className="upload-area">
+
+<div className="upload-area">
   <label className="image-upload">
     {image ? (
       <>
-        <img src={image} alt="Referensi karakter" />
-        <strong>Ganti gambar</strong>
+        <img
+          className="uploaded-preview"
+          src={image}
+          alt="Referensi karakter"
+        />
+        <strong>Gambar berhasil dipilih</strong>
       </>
     ) : (
       <>
         <span className="upload-icon">📸</span>
         <strong>Upload gambar di sini</strong>
         <small>PNG, JPG, atau WEBP</small>
-        <small>Klik untuk memilih gambar</small>
       </>
     )}
 
@@ -165,6 +170,17 @@ function handleRemoveImage() {
       }}
     />
   </label>
+
+  {image && (
+    <button
+      type="button"
+      className="remove-image"
+      onClick={handleRemoveImage}
+    >
+      ✕ Hapus gambar
+    </button>
+  )}
+</div>
 
   {image && (
     <button
