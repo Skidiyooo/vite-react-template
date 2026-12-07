@@ -569,3 +569,51 @@ footer {
     min-height: 125px;
   }
 }
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 190px;
+  padding: 20px;
+  border: 2px dashed #cfc4f1;
+  border-radius: 20px;
+  background: #faf8ff;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.image-upload:hover {
+  background: #f1edff;
+  border-color: #9275ef;
+}
+
+.upload-icon {
+  font-size: 42px;
+}
+
+.image-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.image-preview img {
+  width: 100%;
+  max-width: 260px;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.remove-image {
+  background: #fff0f0;
+  color: #d34c61;
+  box-shadow: none;
+  border: 1px solid #ffd5dc;
+}
