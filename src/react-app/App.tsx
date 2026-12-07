@@ -136,46 +136,56 @@ function handleRemoveImage() {
           <label className="image-upload">
           
 <label className="image-upload">
-  {image ? (
-    <div className="image-preview">
-      <img src={image} alt="Referensi karakter" />
-      <button
-        type="button"
-        className="remove-image"
-        onClick={(e) => {
-          e.preventDefault();
-          handleRemoveImage();
-        }}
-      >
-        ✕ Hapus gambar
-      </button>
-    </div>
-  ) : (
-    <>
-      <span className="upload-icon">📸</span>
-      <strong>Upload gambar di sini</strong>
-      <small>PNG, JPG, atau WEBP</small>
-      <small>Klik untuk memilih gambar</small>
-    </>
+
+<div className="upload-area">
+  <label className="image-upload">
+    {image ? (
+      <>
+        <img src={image} alt="Referensi karakter" />
+        <strong>Ganti gambar</strong>
+      </>
+    ) : (
+      <>
+        <span className="upload-icon">📸</span>
+        <strong>Upload gambar di sini</strong>
+        <small>PNG, JPG, atau WEBP</small>
+        <small>Klik untuk memilih gambar</small>
+      </>
+    )}
+
+    <input
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+      onChange={(e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          setImage(URL.createObjectURL(file));
+        }
+      }}
+    />
+  </label>
+
+  {image && (
+    <button
+      type="button"
+      className="remove-image"
+      onClick={handleRemoveImage}
+    >
+      ✕ Hapus gambar
+    </button>
   )}
-  <input
-    type="file"
-    accept="image/png,image/jpeg,image/webp"
-    hidden
-    onChange={(e) => {
-      const file = e.target.files?.[0];
-      if (file) {
-        if (image) URL.revokeObjectURL(image);
-        setImage(URL.createObjectURL(file));
-      }
-    }}
-  />
-</label>
+</div>
 
+  <button
+  type="button"
+  className="generate-button"
+  onClick={handleGenerate}
+>
+  ✨ Buat Animasi Sekarang
+</button>
 
-          <button className="generate-button" onClick={handleGenerate}>
-            ✨ Buat Animasi Sekarang
-          </button>
+{message && <p className="message">{message}</p>}
 
           {message && <p className="message">{message}</p>}
         </div>
