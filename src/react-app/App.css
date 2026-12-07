@@ -260,3 +260,203 @@ footer {
     padding: 15px 12px;
   }
 }
+
+/* MOTIONOVA HEADER */
+.motionova .topbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.motionova .topbar .logo {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.motionova .topbar .logo span {
+  color: #292344;
+}
+
+.nav-label {
+  color: #77748e;
+  font-size: 0.95rem;
+}
+
+/* HERO SECTION */
+.motionova .hero {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 25px;
+  text-align: left;
+  padding: 65px 35px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: linear-gradient(130deg, #eee5ff, #e3f3ff);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #806be0;
+}
+
+.hero-content p {
+  max-width: 570px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #806be0;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.start-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  background: white;
+  color: #806be0;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 8px 20px #7765bd20;
+}
+
+/* 3D CHARACTER DECORATION */
+.hero-art {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-character {
+  position: relative;
+  z-index: 2;
+  font-size: 115px;
+  filter: drop-shadow(0 15px 12px #7664a440);
+  animation: bear-float 3s ease-in-out infinite;
+}
+
+.art-cloud {
+  position: absolute;
+  top: 15px;
+  right: 12%;
+  font-size: 55px;
+}
+
+.art-star {
+  position: absolute;
+  bottom: 35px;
+  right: 15%;
+  font-size: 42px;
+}
+
+.art-platform {
+  position: absolute;
+  bottom: 20px;
+  width: 190px;
+  height: 35px;
+  border-radius: 50%;
+  background: #b8a8f0;
+  box-shadow: 0 12px 25px #8875d650;
+}
+
+.hero-bubble {
+  position: absolute;
+  font-size: 25px;
+  opacity: 0.7;
+}
+
+.bubble-one {
+  top: 25px;
+  right: 35%;
+}
+
+.bubble-two {
+  bottom: 35px;
+  left: 42%;
+}
+
+@keyframes bear-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .motionova .topbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .nav-label {
+    font-size: 0.8rem;
+  }
+
+  .motionova .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 40px 20px 25px;
+    gap: 5px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.12;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .hero-art {
+    min-height: 190px;
+  }
+
+  .art-character {
+    font-size: 90px;
+  }
+
+  .art-platform {
+    bottom: 10px;
+    width: 150px;
+  }
+
+  .art-cloud {
+    top: 5px;
+  }
+
+  .art-star {
+    bottom: 25px;
+  }
+
+  .bubble-one {
+    right: 20%;
+  }
+
+  .bubble-two {
+    left: 15%;
+  }
+}
