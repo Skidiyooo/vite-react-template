@@ -617,3 +617,49 @@ footer {
   box-shadow: none;
   border: 1px solid #ffd5dc;
 }
+
+.upload-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.upload-area .image-upload {
+  width: 100%;
+  min-height: 190px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.uploaded-preview {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 220px !important;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.upload-area .remove-image {
+  display: inline-block;
+  width: auto;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #fff0f0;
+  color: #d34c61;
+  border: 1px solid #ffd5dc;
+  box-shadow: none;
+  font-weight: 800;
+}
+
+.upload-area .remove-image:hover {
+  background: #ffe0e5;
+}
