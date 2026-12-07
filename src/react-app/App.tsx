@@ -20,7 +20,9 @@ function App() {
     }
     setMessage("Studio siap! Mesin animasi AI akan segera dihubungkan.");
   }
-
+function handleRemoveImage() {
+  setImage("");
+}
   function handleRemoveImage() {
     if (image) {
       URL.revokeObjectURL(image);
