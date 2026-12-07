@@ -21,6 +21,12 @@ function App() {
     setMessage("Studio siap! Mesin animasi AI akan segera dihubungkan.");
   }
 
+  function handleRemoveImage() {
+    if (image) {
+      URL.revokeObjectURL(image);
+      setImage("");
+    }
+  }
   return (
     <main className="motionova">
       <nav className="topbar">
@@ -126,25 +132,44 @@ function App() {
           </div>
 
           <label className="image-upload">
-            {image ? (
-              <img src={image} alt="Referensi karakter" />
-            ) : (
-              <>
-                <span className="upload-icon">📸</span>
-                <strong>Upload gambar di sini</strong>
-                <small>PNG, JPG, atau WEBP</small>
-              </>
-            )}
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) setImage(URL.createObjectURL(file));
-              }}
-            />
-          </label>
+          
+<label className="image-upload">
+  {image ? (
+    <div className="image-preview">
+      <img src={image} alt="Referensi karakter" />
+      <button
+        type="button"
+        className="remove-image"
+        onClick={(e) => {
+          e.preventDefault();
+          handleRemoveImage();
+        }}
+      >
+        ✕ Hapus gambar
+      </button>
+    </div>
+  ) : (
+    <>
+      <span className="upload-icon">📸</span>
+      <strong>Upload gambar di sini</strong>
+      <small>PNG, JPG, atau WEBP</small>
+      <small>Klik untuk memilih gambar</small>
+    </>
+  )}
+  <input
+    type="file"
+    accept="image/png,image/jpeg,image/webp"
+    hidden
+    onChange={(e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        if (image) URL.revokeObjectURL(image);
+        setImage(URL.createObjectURL(file));
+      }
+    }}
+  />
+</label>
+
 
           <button className="generate-button" onClick={handleGenerate}>
             ✨ Buat Animasi Sekarang
