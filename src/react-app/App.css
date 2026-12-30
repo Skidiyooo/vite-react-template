@@ -701,6 +701,39 @@ footer {
   font-weight: 800;
   cursor: pointer;
 }
+/* Perbaikan preview gambar Motionova */
+.motionova .upload-area {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.motionova .upload-area .image-upload {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+
+.motionova .upload-area img.uploaded-preview {
+  display: block !important;
+  width: 100% !important;
+  max-width: 220px !important;
+  height: 150px !important;
+  object-fit: contain !important;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.motionova .upload-area .remove-image {
+  display: block !important;
+  width: fit-content !important;
+  margin: 12px auto 0;
+}
 
 .upload-area .remove-image:hover {
   background: #ffe0e5;
