@@ -138,15 +138,13 @@ function handleRemoveImage() {
 <label className="image-upload">
 
 <div className="upload-area">
-
-<div className="upload-area">
   <label className="image-upload">
     {image ? (
       <>
         <img
           className="uploaded-preview"
           src={image}
-          alt="Referensi karakter"
+          alt="Preview gambar"
         />
         <strong>Gambar berhasil dipilih</strong>
       </>
@@ -181,7 +179,6 @@ function handleRemoveImage() {
     </button>
   )}
 </div>
-
   {image && (
     <button
       type="button"
@@ -197,6 +194,9 @@ function handleRemoveImage() {
   type="button"
   className="generate-button"
   onClick={handleGenerate}
+    function handleRemoveImage() {
+  setImage("");
+}
 >
   ✨ Buat Animasi Sekarang
 </button>
