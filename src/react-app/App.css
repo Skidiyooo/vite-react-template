@@ -569,6 +569,577 @@ footer {
     min-height: 125px;
   }
 }
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Nunito', sans-serif;
+  color: #252344;
+  background: #f8f7ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 5%, #eee4ff 0, transparent 35%),
+    radial-gradient(circle at 95% 20%, #dff3ff 0, transparent 35%),
+    #f8f7ff;
+}
+
+button, textarea, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+p {
+  color: #77748e;
+  line-height: 1.7;
+}
+
+header, .hero {
+  text-align: center;
+}
+
+.logo {
+  color: #8270df;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.hero {
+  padding: 65px 15px 55px;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 20px auto;
+  font-size: 1.1rem;
+}
+
+.hero button, .generate-button {
+  border: 0;
+  border-radius: 16px;
+  padding: 15px 25px;
+  color: white;
+  background: linear-gradient(135deg, #9275ef, #5689ed);
+  font-weight: 800;
+  box-shadow: 0 8px 22px #8270df35;
+}
+
+.hero button:hover, .generate-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px #8270df55;
+}
+
+section {
+  margin: 25px 0;
+}
+
+.studio, .creative-studio, .preview {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #ebe7fa;
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 12px 35px #443b7010;
+}
+
+.section-title {
+  margin-bottom: 25px;
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 14px;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  background: #8c78e8;
+  font-weight: 900;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  padding: 17px;
+  border: 1px solid #ded9f1;
+  border-radius: 15px;
+  outline: none;
+  resize: vertical;
+  background: #fff;
+  color: #252344;
+}
+
+textarea:focus, input:focus {
+  border-color: #9275ef;
+  box-shadow: 0 0 0 3px #9275ef20;
+}
+
+.style-options, .format-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 25px;
+}
+
+.style-options button, .format-options button {
+  border: 1px solid #e5e0f5;
+  border-radius: 13px;
+  padding: 12px 17px;
+  background: white;
+  color: #625b80;
+  font-weight: 800;
+}
+
+.style-options button:hover, .format-options button:hover {
+  border-color: #9275ef;
+  background: #f1edff;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 12px 0 20px;
+}
+
+.generate-button {
+  width: 100%;
+  margin-top: 18px;
+  font-size: 1rem;
+}
+
+.message {
+  margin-top: 15px;
+  color: #7160c9;
+  font-weight: 700;
+}
+
+.preview-box {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  border: 2px dashed #d9d0f5;
+  border-radius: 20px;
+  background: #faf8ff;
+}
+
+.preview-emoji {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  color: #817b9b;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 18px 15px 40px;
+  }
+
+  .hero {
+    padding: 45px 5px 35px;
+  }
+
+  h1 {
+    font-size: 2.55rem;
+    letter-spacing: -1.2px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .studio, .creative-studio, .preview {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .style-options button, .format-options button {
+    flex: 1 1 auto;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+
+  .generate-button {
+    padding: 15px 12px;
+  }
+}
+
+/* MOTIONOVA HEADER */
+.motionova .topbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.motionova .topbar .logo {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.motionova .topbar .logo span {
+  color: #292344;
+}
+
+.nav-label {
+  color: #77748e;
+  font-size: 0.95rem;
+}
+
+/* HERO SECTION */
+.motionova .hero {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 25px;
+  text-align: left;
+  padding: 65px 35px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: linear-gradient(130deg, #eee5ff, #e3f3ff);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #806be0;
+}
+
+.hero-content p {
+  max-width: 570px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #806be0;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.start-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  background: white;
+  color: #806be0;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 8px 20px #7765bd20;
+}
+
+/* 3D CHARACTER DECORATION */
+.hero-art {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-character {
+  position: relative;
+  z-index: 2;
+  font-size: 115px;
+  filter: drop-shadow(0 15px 12px #7664a440);
+  animation: bear-float 3s ease-in-out infinite;
+}
+
+.art-cloud {
+  position: absolute;
+  top: 15px;
+  right: 12%;
+  font-size: 55px;
+}
+
+.art-star {
+  position: absolute;
+  bottom: 35px;
+  right: 15%;
+  font-size: 42px;
+}
+
+.art-platform {
+  position: absolute;
+  bottom: 20px;
+  width: 190px;
+  height: 35px;
+  border-radius: 50%;
+  background: #b8a8f0;
+  box-shadow: 0 12px 25px #8875d650;
+}
+
+.hero-bubble {
+  position: absolute;
+  font-size: 25px;
+  opacity: 0.7;
+}
+
+.bubble-one {
+  top: 25px;
+  right: 35%;
+}
+
+.bubble-two {
+  bottom: 35px;
+  left: 42%;
+}
+
+@keyframes bear-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .motionova .topbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .nav-label {
+    font-size: 0.8rem;
+  }
+
+  .motionova .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 40px 20px 25px;
+    gap: 5px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.12;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .hero-art {
+    min-height: 190px;
+  }
+
+  .art-character {
+    font-size: 90px;
+  }
+
+  .art-platform {
+    bottom: 10px;
+    width: 150px;
+  }
+
+  .art-cloud {
+    top: 5px;
+  }
+
+  .art-star {
+    bottom: 25px;
+  }
+
+  .bubble-one {
+    right: 20%;
+  }
+
+  .bubble-two {
+    left: 15%;
+  }
+}
+
+/* CREATIVE STUDIO - MOTIONOVA */
+.motionova .creator {
+  max-width: 900px;
+  margin: 55px auto;
+}
+
+.motionova .section-title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.motionova .section-title > span {
+  display: inline-block;
+  color: #806be0;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.motionova .creator-card {
+  padding: 32px;
+  border: 1px solid #ebe6fa;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 15px 40px rgba(65, 48, 120, 0.08);
+}
+
+.motionova .step-title {
+  align-items: center;
+  margin: 30px 0 18px;
+}
+
+.motionova .step-title h3 {
+  margin-bottom: 5px;
+}
+
+.motionova .step-title p {
+  margin-bottom: 0;
+}
+
+.motionova .creator-card textarea {
+  min-height: 145px;
+  font-size: 1rem;
+  line-height: 1.6;
+  border: 1.5px solid #e4def5;
+  background: #fcfbff;
+}
+
+.motionova .creator-card textarea::placeholder {
+  color: #aaa5bb;
+}
+
+.motionova .style-options button,
+.motionova .format-options button {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1.5px solid #e8e2f8;
+  background: #faf9ff;
+  color: #625b80;
+}
+
+.motionova .style-options button.selected,
+.motionova .format-options button.selected {
+  color: white;
+  border-color: #8973e8;
+  background: linear-gradient(135deg, #9878ed, #6389ed);
+  box-shadow: 0 6px 15px #8973e830;
+}
+
+.motionova .style-options button:active,
+.motionova .format-options button:active {
+  transform: scale(0.97);
+}
+
+.motionova .creator-card input[type="file"] {
+  width: 100%;
+  padding: 15px;
+  border: 1.5px dashed #cfc4f1;
+  border-radius: 14px;
+  background: #faf9ff;
+  color: #77718e;
+}
+
+.motionova .creator-card .generate-button {
+  min-height: 55px;
+  border-radius: 16px;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .motionova .creator {
+    margin: 35px auto;
+  }
+
+  .motionova .creator-card {
+    padding: 22px 16px;
+    border-radius: 21px;
+  }
+
+  .motionova .step-title {
+    gap: 11px;
+    margin: 25px 0 15px;
+  }
+
+  .motionova .creator-card textarea {
+    min-height: 125px;
+  }
+}
 
 .image-upload {
   display: flex;
@@ -737,4 +1308,38 @@ footer {
 
 .upload-area .remove-image:hover {
   background: #ffe0e5;
+}
+.motionova .upload-area {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.motionova .uploaded-preview {
+  width: 100%;
+  max-width: 220px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.motionova .upload-area .image-upload {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.motionova .remove-image {
+  width: auto;
+  padding: 12px 20px;
+  background: #fff0f0;
+  color: #d34c61;
+  border-radius: 12px;
+  cursor: pointer;
 }
