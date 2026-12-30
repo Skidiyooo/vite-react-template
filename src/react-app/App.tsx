@@ -1,7 +1,6 @@
-// src/App.tsx
+// src/react-app/App.tsx
 
-
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import "./App.css";
 
 function App() {
@@ -18,39 +17,61 @@ function App() {
       setMessage("Yuk, tulis ide animasimu terlebih dahulu!");
       return;
     }
+
     setMessage("Studio siap! Mesin animasi AI akan segera dihubungkan.");
   }
-function handleRemoveImage() {
-  setImage("");
-}
+
   function handleRemoveImage() {
     if (image) {
       URL.revokeObjectURL(image);
       setImage("");
     }
   }
+
+  function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      if (image) URL.revokeObjectURL(image);
+
+      setImage(URL.createObjectURL(file));
+      setMessage("");
+    }
+  }
+
   return (
     <main className="motionova">
       <nav className="topbar">
-        <a className="logo" href="#">✦ Motionova<span>AI</span></a>
+        <a className="logo" href="#">
+          ✦ Motionova<span>AI</span>
+        </a>
         <span className="nav-label">Your 3D Animation World</span>
       </nav>
 
       <section className="hero">
         <div className="hero-bubble bubble-one">✨</div>
         <div className="hero-bubble bubble-two">☁️</div>
+
         <div className="hero-content">
-          <span className="eyebrow">WELCOME TO YOUR CREATIVE WORLD</span>
+          <span className="eyebrow">
+            WELCOME TO YOUR CREATIVE WORLD
+          </span>
+
           <h1>
             Your imagination,
             <span>comes to life!</span>
           </h1>
+
           <p>
             Ubah ide sederhana menjadi animasi 3D yang seru.
             Ceritakan imajinasimu, dan mulai berkreasi!
           </p>
-          <a className="start-button" href="#create">Mulai Berkreasi ✨</a>
+
+          <a className="start-button" href="#create">
+            Mulai Berkreasi ✨
+          </a>
         </div>
+
         <div className="hero-art">
           <div className="art-cloud">☁️</div>
           <div className="art-character">🐻</div>
@@ -93,13 +114,22 @@ function handleRemoveImage() {
           <div className="style-options">
             {styles.map((item) => (
               <button
+                type="button"
                 key={item}
-                className={style === item ? "style-option selected" : "style-option"}
+                className={
+                  style === item
+                    ? "style-option selected"
+                    : "style-option"
+                }
                 onClick={() => setStyle(item)}
               >
-                {item === "3D Cartoon" ? "🐻" :
-                 item === "Cute 3D" ? "🐰" :
-                 item === "3D Cinematic" ? "🏰" : "🐸"}
+                {item === "3D Cartoon"
+                  ? "🐻"
+                  : item === "Cute 3D"
+                  ? "🐰"
+                  : item === "3D Cinematic"
+                  ? "🏰"
+                  : "🐸"}
                 <span>{item}</span>
               </button>
             ))}
@@ -116,8 +146,11 @@ function handleRemoveImage() {
           <div className="format-options">
             {["9:16", "16:9", "1:1"].map((item) => (
               <button
+                type="button"
                 key={item}
-                className={format === item ? "format selected" : "format"}
+                className={
+                  format === item ? "format selected" : "format"
+                }
                 onClick={() => setFormat(item)}
               >
                 {item}
@@ -128,58 +161,56 @@ function handleRemoveImage() {
           <div className="step-title">
             <span className="step-number">4</span>
             <div>
-              <div className="upload-area">
-  <label className="image-upload">
-    {image ? (
-      <>
-        <img
-          className="uploaded-preview"
-          src={image}
-          alt="Preview gambar"
-        />
-        <strong>Gambar berhasil dipilih</strong>
-      </>
-    ) : (
-      <>
-        <span className="upload-icon">📸</span>
-        <strong>Upload gambar di sini</strong>
-        <small>PNG, JPG, atau WEBP</small>
-      </>
-    )}
+              <h3>Tambahkan gambar referensi</h3>
+              <p>Opsional, unggah gambar karakter yang kamu inginkan.</p>
+            </div>
+          </div>
 
-    <input
-      type="file"
-      accept="image/png,image/jpeg,image/webp"
-      hidden
-      onChange={(e) => {
-        const file = e.target.files?.[0];
-        if (file) {
-          setImage(URL.createObjectURL(file));
-        }
-      }}
-    />
-  </label>
+          <div className="upload-area">
+            <label className="image-upload">
+              {image ? (
+                <>
+                  <img
+                    className="uploaded-preview"
+                    src={image}
+                    alt="Preview gambar"
+                  />
+                  <strong>Gambar berhasil dipilih</strong>
+                </>
+              ) : (
+                <>
+                  <span className="upload-icon">📸</span>
+                  <strong>Upload gambar di sini</strong>
+                  <small>PNG, JPG, atau WEBP</small>
+                </>
+              )}
 
-  {image && (
-    <button
-      type="button"
-      className="remove-image"
-      onClick={handleRemoveImage}
-    >
-      ✕ Hapus gambar
-    </button>
-  )}
-</div>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+                onChange={handleImageChange}
+              />
+            </label>
 
-<button
-  type="button"
-  className="generate-button"
-  onClick={handleGenerate}
->
-  ✨ Buat Animasi Sekarang
-</button>
+            {image && (
+              <button
+                type="button"
+                className="remove-image"
+                onClick={handleRemoveImage}
+              >
+                ✕ Hapus gambar
+              </button>
+            )}
+          </div>
 
-{message && <p className="message">{message}</p>}
+          <button
+            type="button"
+            className="generate-button"
+            onClick={handleGenerate}
+          >
+            ✨ Buat Animasi Sekarang
+          </button>
 
           {message && <p className="message">{message}</p>}
         </div>
@@ -191,6 +222,7 @@ function handleRemoveImage() {
           <h2>Hasil karyamu</h2>
           <p>Animasi yang berhasil dibuat akan muncul di sini.</p>
         </div>
+
         <div className="preview-box">
           <div className="preview-emoji">🌈</div>
           <h3>Petualangan dimulai di sini!</h3>
@@ -200,7 +232,9 @@ function handleRemoveImage() {
       </section>
 
       <footer>
-        <div className="logo">✦ Motionova<span>AI</span></div>
+        <div className="logo">
+          ✦ Motionova<span>AI</span>
+        </div>
         <p>Imagine it. Animate it. Share it.</p>
         <small>© 2026 Motionova AI</small>
       </footer>
