@@ -128,16 +128,7 @@ function handleRemoveImage() {
           <div className="step-title">
             <span className="step-number">4</span>
             <div>
-              <h3>Tambahkan gambar referensi</h3>
-              <p>Opsional, unggah gambar karakter yang kamu inginkan.</p>
-            </div>
-          </div>
-
-          <label className="image-upload">
-          
-<label className="image-upload">
-
-<div className="upload-area">
+              <div className="upload-area">
   <label className="image-upload">
     {image ? (
       <>
@@ -179,24 +170,11 @@ function handleRemoveImage() {
     </button>
   )}
 </div>
-  {image && (
-    <button
-      type="button"
-      className="remove-image"
-      onClick={handleRemoveImage}
-    >
-      ✕ Hapus gambar
-    </button>
-  )}
-</div>
 
-  <button
+<button
   type="button"
   className="generate-button"
   onClick={handleGenerate}
-    function handleRemoveImage() {
-  setImage("");
-}
 >
   ✨ Buat Animasi Sekarang
 </button>
